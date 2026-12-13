@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscador de personas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <h1>Buscador de personas</h1>
+
+  <form id="formulario">
+    <label>Cantidad
+      <input type="number" id="cantidad" min="1" max="12" value="1">
+    </label>
+
+    <label>Sexo
+      <select id="sexo">
+        <option value="">Todos</option>
+        <option value="male">Hombre</option>
+        <option value="female">Mujer</option>
+      </select>
+    </label>
+
+    <label>Nacionalidad
+      <select id="nacionalidad">
+        <option value="es">España</option>
+        <option value="fr">Francia</option>
+        <option value="gb">Reino Unido</option>
+        <option value="us">Estados Unidos</option>
+        <option value="de">Alemania</option>
+      </select>
+    </label>
+
+    <button type="submit" id="boton">Buscar contactos</button>
+  </form>
+
+    <p id="estado"></p>
+
+  <div id="resultados"></div>
+</body>
+</html>
