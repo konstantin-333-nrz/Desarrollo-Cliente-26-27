@@ -1,0 +1,70 @@
+{
+  "watchlist": [
+    {
+      "id": 1,
+      "tmdbId": 550,
+      "tipo": "movie",
+      "titulo": "El club de la lucha",
+      "poster": null,
+      "estado": "vista",
+      "puntuacion": 9,
+      "resena": "Un clásico.",
+      "fechaAnadido": "2026-10-02"
+    },
+    {
+      "id": 2,
+      "tmdbId": 27205,
+      "tipo": "movie",
+      "titulo": "Origen",
+      "poster": null,
+      "estado": "vista",
+      "puntuacion": 8,
+      "resena": "Hay que verla dos veces.",
+      "fechaAnadido": "2026-10-15"
+    },
+    {
+      "id": 3,
+      "tmdbId": 603,
+      "tipo": "movie",
+      "titulo": "Matrix",
+      "poster": null,
+      "estado": "pendiente",
+      "puntuacion": null,
+      "resena": "",
+      "fechaAnadido": "2026-10-20"
+    },
+    {
+      "id": 4,
+      "tmdbId": 1399,
+      "tipo": "tv",
+      "titulo": "Juego de tronos",
+      "poster": null,
+      "estado": "pendiente",
+      "puntuacion": null,
+      "resena": "",
+      "fechaAnadido": "2026-10-28"
+    },
+    {
+      "id": 5,
+      "tmdbId": 1396,
+      "tipo": "tv",
+      "titulo": "Breaking Bad",
+      "poster": null,
+      "estado": "viendo",
+      "puntuacion": null,
+      "resena": "",
+      "fechaAnadido": "2026-11-01"
+    },
+    {
+      "id": 6,
+      "tmdbId": 66732,
+      "tipo": "tv",
+      "titulo": "Stranger Things",
+      "poster": null,
+      "estado": "vista",
+      "puntuacion": 7,
+      "resena": "",
+      "fechaAnadido": "2026-11-05"
+    }
+  ]
+}
