@@ -1,1 +1,122 @@
 Pega aquí, una detrás de otra, todas las conversaciones completas que tengas con la IA durante el proyecto.
+==================================================
+Conversación con IA (Claude) - 20/12/2026
+Tema: plan del proyecto y estructura del index.html
+==================================================
+
+YO:
+Ayúdame a hacer un plan para el proyecto.
+IA:
+Antes de cerrar el plan necesito que me respondas a cuatro cosas. ¿Para qué fecha es la entrega? ¿Tienes ya el repositorio en GitHub y has hecho algún commit? ¿Se te ocurre ya alguna funcionalidad propia para el apartado 7? Y la que más pesa: ¿cómo quieres que te ayude con el código?
+Pregunto esto último porque el enunciado dice que la IA no puede escribir el código del proyecto, que cada conversación con ella va pegada en ia.txt y que si la profesora detecta código de IA que no sabes explicar, el proyecto es un 0. Te recomiendo que yo te explique cada parte, te revise lo que escribas y te ayude con los errores, y que el código lo teclees tú.
+He leído el PDF y los archivos del kit. Ahora mismo tienes la cabecera "FilmyFlow", el buscador, el CSS con colores oscuros y en app.js solo la clave y la URL de tendencias. Con eso, este sería mi borrador:
+Paso 1, la base. Juntar todo en index.html con dos <section> (Explorar y Mi lista) que se muestran u ocultan con hidden, y borrar milista.html. Escribir una función peticion(url, opciones) que compruebe respuesta.ok y la clase ElementoLista. Commit y GitHub Pages activado.
+Paso 2, la parte de TMDB (2,5 puntos). Tendencias con "Cargar más", buscador con clearTimeout de medio segundo y la ficha pidiendo datos, reparto y plataformas a la vez con Promise.all.
+Paso 3, tu servidor (3 puntos). Añadir con POST comprobando antes ?tmdbId=, y Mi lista con filtro, orden, PATCH, PUT con formulario y DELETE con confirmación en la página. Es el bloque que más puntúa.
+Paso 4, cierre (1,5 puntos). Tema claro y oscuro con localStorage, la funcionalidad propia, el README y repasar ia.txt.
+Dime qué cambiarías y empiezo con el paso 1 cuando me des el visto bueno.
+
+YO:
+la fecha es para el 11 de enero tengo repositorio si y he hecho el primer commit pero que tampoco sirve para mucho porque he empezado con el HTML antes de tiempo, En cuanto a lo de la funcionalidad no tengo pensada ninguna porque estoy un poco fuera de contexto de la aplicación asi que se me ira ocurriendo sobre la marcha de no ser asi ya te pedire ayuda mas adelante En como quiero que me ayudes con el codigo es a entender cada apartado que pide el pdf luego apartados extras como archivos adicionales que tengo que rellenar los hagas por mi como el markup del readme y ese tipo de archivos y en general quiero que me vayas guiando poco a poco de los pasos y el orden que me recomiendas seguir de programar me ocupo yo y tu me sacas de dudas me recomiendas y me das un orden para hacer las cosas. Mira lo que peor se me da es el estilo y no puedo con css y luego html se me da bien pero no se como estructurarlo para su usabilidad en futuros pasos si quieres empezamos de 0
+IA:
+Te propongo estas fechas: paso 1 antes del 23 de diciembre, paso 2 antes del 29, paso 3 antes del 5 de enero y el paso 4 hasta el 10, con un día libre por si algo se tuerce. El README y el ia.txt te los preparo yo al final, cuando ya tengas la funcionalidad propia.
+No empezaría de cero. Tu commit sirve, porque la profesora valora ver el historial desde el principio. Lo que sí sobra es milista.html: el PDF pide cambiar de sección sin recargar, así que todo va en index.html.
+Para que el HTML te sirva luego en el JS, la idea es dejar en la página solo "cajas vacías" con un id, y que el JS las rellene. Algo así:
+header
+  
+h1 FilmyFlow
+  
+nav: botón Explorar, botón Mi lista, botón tema
+main
+  
+div#mensaje          (cargando / errores / avisos)
+  
+section#explorar
+    
+input#buscador
+    
+h2#titulo-resultados
+    
+div#resultados     (tarjetas)
+    
+button#cargar-mas
+  
+section#mi-lista  hidden
+    
+select#filtro-estado, select#orden
+    
+div#lista
+  
+section#ficha  hidden
+    
+button#volver
+    
+div#contenido-ficha
+  
+dialog o div#editar  (formulario estado, puntuación, reseña)
+footer
+Tres detalles que te ahorran problemas luego. El menú con <button> en vez de <a href>, porque no navegas a otra página. El buscador sin <form action>, porque si no al pulsar Enter recarga la página. Y las tarjetas no las escribas en el HTML: las crea el JS con la clase ElementoLista.
+Del CSS no te preocupes ahora. Cuando tengas la estructura, me pasas el index.html y te explico el CSS por partes (grid para las tarjetas y variables para el tema claro/oscuro, que ya tienes empezadas).
+Una cosa importante: copia esta conversación en ia.txt, porque cuenta como uso de IA.
+--------------------------------------------------
+YO:
+vale entonces hasta el 23 hazme una checklist de lo que tengo que tener
+IA:
+Esto es lo que deberías tener el 23 de diciembre. Lo he ordenado tal como te recomiendo hacerlo.
+HTML
+- 
+milista.html borrado
+- 
+index.html con la estructura de cajas vacías: header con nav, #mensaje, section#explorar, section#mi-lista (hidden), section#ficha (hidden), formulario de editar y footer
+- 
+Botones en el nav en lugar de enlaces
+- 
+Buscador sin <form action>, solo el input
+Servidor
+- 
+npm install hecho y npm run servidor arrancando
+- 
+http://localhost:3000/watchlist abre en el navegador y enseña las 6 pelis y series
+JS
+- 
+Función peticion(url, opciones) que hace el fetch, comprueba respuesta.ok, lanza un error si falla y devuelve el JSON
+- 
+Prueba de que funciona: llamarla con la URL de tendencias y con localhost:3000/watchlist y verlo en la consola
+- 
+Cambiar de sección al pulsar los botones del nav, con hidden
+- 
+Clase ElementoLista con el constructor que recibe un objeto del servidor y un método urlPoster() que devuelve una imagen por defecto si poster es null (los demás métodos los añadirás en el paso 3)
+Entrega
+- 
+GitHub Pages activado y la web abriendo desde la URL publicada
+- 
+Un commit por cada día que trabajes, con un mensaje concreto, por ejemplo "Junta las secciones en index.html" o "Añade la función peticion"
+- 
+Esta conversación pegada en ia.txt
+Si te atascas con peticion o con la clase, pregúntame y te lo explico antes de que lo escribas.
+--------------------------------------------------
+YO:
+(pego mi primera versión del index.html) asi lo ves correcto?
+IA:
+La estructura está bien pensada, pero tienes dos fallos que te darán problemas en el JS y varios detalles menores.
+El primero es el <header>: lo cierras al final, así que main y footer están dentro de él. Ciérralo justo después de </nav>. Si lo dejas así, cuando pongas display: flex al header en el CSS te va a colocar toda la página en fila.
+El segundo es el <dialog id="editar">. Lo tienes dentro de la ficha, pero el botón "Editar" está en Mi lista. Cuando estés en Mi lista la ficha tiene hidden, y todo lo que hay dentro no se ve, el dialog incluido. Sácalo de las secciones y ponlo suelto dentro de main, después de la última section.
+Los detalles menores:
+- 
+&#9681 necesita punto y coma: &#9681;. Ponle también title="Cambiar tema" para que se sepa qué hace, porque solo es un símbolo.
+- 
+cargar-mas y volver están vacíos y no se verían. Escribe dentro "Cargar más" y "Volver".
+- 
+En el buscador usa type="search" y un placeholder="Buscar películas y series".
+- 
+Las opciones de los select nunca cambian, así que puedes escribirlas en el HTML. En el filtro: Todos (value=""), Pendiente, Viendo y Vista, con los value en minúscula igual que en db.json (pendiente, viendo, vista). En el orden: titulo, fechaAnadido y puntuacion. Si los values se llaman igual que las propiedades del servidor, en el paso 3 los usarás directamente para filtrar y ordenar.
+Lo de llamar contenedor-ficha al div en vez de contenido-ficha no importa, solo acuérdate del nombre cuando lo busques con getElementById.
+Cuando lo corrijas, haz el commit ("Junta las secciones en index.html" te vale) y sigue con npm install y el servidor.
+
+YO:
+quiero que me hagas un pequeño resumen de ia.txt
+IA:
+(Me prepara este archivo con la conversación completa para pegarla en ia.txt.)
+
+
+
