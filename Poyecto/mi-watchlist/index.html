@@ -8,28 +8,80 @@
 </head>
 <body>
   <header>
-      <h1>FilmyFlow</h1>
-
-      <nav id="sections">
-          <p class="enlace"><a href="index.html">Explorar</a></p>
-          <p class="enlace"><a href="milista.html">Mi lista</a></p>
-      </nav>
+    <h1>FilmyFlow</h1>
+    <nav>
+      <!--Aqui tenemos los botones con los que veremos los diferentes contenidos-->
+      <button class="btn-nav" id="btn-explorar">Explorar</button>
+      <button class="btn-nav" id="btn-lista">Mi Lista</button>
+      <button class="btn-nav" id="btn-tema">&#9681;</button>
+    </nav>
   </header>
 
-  <main>
-    <form action="/buscar" method="GET">
-      <input type="search" name="buscador" placeholder="Buscar peliculas y series" id="buscador">
-    </form>
+    <main id="principal">
 
-    <h2>Tendencias de la semana</h2>
-    <article id="tendencias"></article>
-  </main>
-  <footer>
-    <p>Hecho por Narcis Constantin Dragomir</p>
-  </footer>
+      <div id="mensaje" hidden>
+        <p id="texto-mensaje"></p>
+      </div>
 
+      <!--Seccion de exploración -->
+      <section id="explorar">
+        <input type="search" id="buscador" placeholder="Buscar películas y series">
+        
+        <h2 id="titulo-resultados"></h2>
+        <div id="resultados"></div>
 
+        <button id="cargar-mas"> Cargar más</button>
+      </section>
 
+      <!--Seccion de la lista del usuario-->
+      <section id="mi-lista" hidden>
+        
+        <select id="filtro-estado">
+          <option value="">Todos</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="viendo">Viendo</option>
+          <option value="vista">Vista</option>
+        </select>
+
+        <select id="orden">
+          <option value="titulo">Titulo</option>
+          <option value="fechaAnadido">Fecha añadido</option>
+          <option value="puntuacion">Puntuacion</option>
+        </select>
+
+        <div id="lista"></div>
+      </section>
+
+      <!--Section para la ficha de la pelicula-->
+      <section id="ficha" hidden>
+        <button id="volver">Volver</button>
+        <div id="contenedor-ficha"></div>
+      </section>
+
+      <dialog id="editar">
+        <form id="form-editar">
+          
+          <h3 id="editar-titulo"></h3>
+          <label for="editar-estado">Estado : </label>
+          <select id="editar-estado">
+            <option value="pendiente">Pendiente</option>
+            <option value="viendo">Viendo</option>
+            <option value="vista">Vista</option>
+          </select>
+          <label for="editar-puntuacion">Puntuación</label>
+          <input type="number" min="1" max="10" id="editar-puntuacion">
+          <label for="editar-resena">Reseña</label>
+          <textarea name="resena" id="editar-resena"></textarea>
+
+          <button type="submit">Guardar</button>
+          <button type="button" id="cancelar">Cancelar</button>
+        </form>
+      </dialog>
+    </main>
+
+    <footer>
+      <p>Hecho por Narcis Dragomir</p>
+    </footer>
   <script src="js/app.js"></script>
 </body>
 </html>
