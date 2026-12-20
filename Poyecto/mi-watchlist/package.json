@@ -1,0 +1,12 @@
+{
+  "name": "mi-watchlist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Proyecto DWEC: Mi Watchlist",
+  "scripts": {
+    "servidor": "json-server --watch db.json --port 3000"
+  },
+  "devDependencies": {
+    "json-server": "0.17.4"
+  }
+}

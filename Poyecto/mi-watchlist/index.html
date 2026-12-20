@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Watchlist</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+      <h1>FilmyFlow</h1>
+
+      <nav id="sections">
+          <p class="enlace"><a href="index.html">Explorar</a></p>
+          <p class="enlace"><a href="milista.html">Mi lista</a></p>
+      </nav>
+  </header>
+
+  <main>
+    <form action="/buscar" method="GET">
+      <input type="search" name="buscador" placeholder="Buscar peliculas y series" id="buscador">
+    </form>
+
+    <h2>Tendencias de la semana</h2>
+    <article id="tendencias"></article>
+  </main>
+  <footer>
+    <p>Hecho por Narcis Constantin Dragomir</p>
+  </footer>
+
+
+
+  <script src="js/app.js"></script>
+</body>
+</html>
